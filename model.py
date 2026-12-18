@@ -103,7 +103,15 @@ class Block(nn.Module):
         # Inputs: x, self.attn, self.mlp, self.ln_1, self.ln_2.
         # Perform Add & Norm after attention, then after FeedForward.
         # Output: return updated embeddings (same shape as x).
-        raise NotImplementedError("TODO 2b: Transformer block")
+
+        # Add & Norm after attention
+        x = self.ln_1(x + self.attn(x))
+
+        # Add & Norm after FeedForward Network(2-layer MLP)
+        x = self.ln_2(x + self.mlp(x))
+        
+        return x
+        #raise NotImplementedError("TODO 2b: Transformer block")
         # END_YOUR_CODE: 2b
 
 
@@ -144,6 +152,8 @@ class GPT(nn.Module):
         # Combine the embeddings, apply dropout, pass through the blocks,
         # and obtain the raw vocabulary scores using the final linear layer.
         # Output: return logits (B, T, V); do not apply softmax here.
+
+        score = positions @ token_embeddings + position_embeddings
         raise NotImplementedError("TODO 2c: GPT forward")
         # END_YOUR_CODE: 2c
 
