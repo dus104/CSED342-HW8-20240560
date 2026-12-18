@@ -234,11 +234,14 @@ def generate(model, idx, max_new_tokens, temperature=0.0, top_k=None, generator=
             # choose it with the helper, and append it to the full idx.
             # Output: update idx by adding one token per sequence.
             logits = model(context)
+            logits = logits[:, -1, :]
 
             next_token = select_next_token(logits, temperature, top_k, generator)
 
+            print("idx shape: ", idx.shape)
+            print("next_token shape: ", next_token.shape)
             idx = torch.cat((idx, next_token), dim=1)
-            raise NotImplementedError("TODO 2e: text generation")
+            #raise NotImplementedError("TODO 2e: text generation")
             # END_YOUR_CODE: 2e
         return idx
     finally:
